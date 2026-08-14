@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Responsive Viewport for Android, iOS, Tablets, and Desktops -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HONEYVA | Shoes, Sandals & Heels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff007f;
+            --secondary: #7000ff;
+            --accent: #00f0ff;
+            --yellow: #ffb703;
+            --dark: #0f172a;
+            --light: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* HEADER LAYOUT */
+        header {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff007f, #00f0ff, #ffb703);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Nav Controls */
+        .nav-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Desktop Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.5);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .auth-btn {
+            background: linear-gradient(45deg, var(--accent), #00ff88);
+            color: var(--dark);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        /* Hamburger Menu Icon (3 Lines) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-container input::placeholder { color: #ddd; }
+
+        .search-container i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Category Filters */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        /* Responsive Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .card-3d {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(255, 0, 127, 0.35);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--yellow));
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 0.25rem 0.6rem;
+            border-radius: 15px;
+            z-index: 2;
+        }
+
+        .product-info { margin-top: 1rem; }
+
+        .product-info h3 {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .add-cart-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #fff;
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(45deg, #00f0ff, #ffb703);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 650px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        /* Panels */
+        .panel {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-item, .order-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item img, .order-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            color: #fff;
+            text-align: center;
+            padding: 1.2rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* ========================================================
+           RESPONSIVE RULES (TABLETS & MOBILE / ANDROID / IOS)
+        ======================================================== */
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block; /* Show 3 Lines Icon on Mobile */
+            }
+
+            /* Move all tabs inside dropdown menu EXCEPT Home */
+            .nav-tabs {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1.2rem;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+                display: none; /* Hidden by default */
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-tabs.show {
+                display: flex; /* Dropdown slide-down */
+            }
+
+            .tab-btn {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 0.8rem 1.2rem;
+                border-radius: 12px;
+            }
+
+            /* Home button always visible next to logo */
+            .home-btn-mobile {
+                display: inline-flex !important;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 items per row on mobile */
+                gap: 0.8rem;
+            }
+
+            .card-3d {
+                padding: 0.8rem;
+            }
+
+            .card-img-wrapper {
+                height: 130px;
+            }
+
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 0.9rem; }
+            .logo { font-size: 1.4rem; }
+        }
+
+        @media (max-width: 420px) {
+            .card-img-wrapper {
+                height: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-shoe-prints"></i> HONEYVA
+            </div>
+
+            <div class="nav-right-controls">
+                <!-- Home Button: Always visible for quick navigation -->
+                <button class="tab-btn active home-btn-mobile" onclick="switchTab('home')">
+                    <i class="fa-solid fa-house"></i> Home
+                </button>
+
+                <!-- Navigation Tabs (Hidden in 3-lines menu on Mobile) -->
+                <nav class="nav-tabs" id="nav-tabs-menu">
+                    <button class="tab-btn" onclick="switchTab('collection')"><i class="fa-solid fa-store"></i> Collection</button>
+                    <button class="tab-btn" onclick="switchTab('cart')">
+                        <i class="fa-solid fa-cart-shopping"></i> Cart (<span id="cart-count">0</span>)
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('history')"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+                    <button class="tab-btn" onclick="switchTab('about')"><i class="fa-solid fa-user-group"></i> About Us</button>
+                    <button class="tab-btn" onclick="switchTab('contact')"><i class="fa-solid fa-envelope"></i> Contact Us</button>
+                </nav>
+
+                <span id="user-display" style="color: #fff; font-weight: 600; display: none; font-size: 0.85rem;"></span>
+                
+                <button id="auth-action-btn" class="auth-btn" onclick="toggleAuthModal()">
+                    <i class="fa-solid fa-right-to-bracket"></i> Log In
+                </button>
+
+                <!-- 3 Lines Hamburger Menu Button (Upper Right Side) -->
+                <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME TAB -->
+        <section id="home" class="tab-content active">
+            <div class="hero">
+                <h1>Step into Colorful Style</h1>
+                <p>Welcome to HONEYVA! Explore top-quality, colorful Shoes, Sandals, and Heels built for comfort and style.</p>
+                <button class="tab-btn" style="margin: 0 auto; padding: 0.8rem 2rem; font-size: 1rem; background: linear-gradient(45deg, var(--primary), var(--secondary));" onclick="switchTab('collection')">
+                    Shop Collection
+                </button>
+            </div>
+
+            <h2 style="color: #fff; margin-bottom: 1.2rem; text-align: center; font-size: 1.5rem;">
+                <i class="fa-solid fa-star" style="color: var(--yellow);"></i> Best Sellers
+            </h2>
+            <div class="product-grid" id="featured-products"></div>
+        </section>
+
+        <!-- COLLECTION TAB -->
+        <section id="collection" class="tab-content">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Search shoes, sandals, heels..." onkeyup="filterProducts()">
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="setCategoryFilter('ALL', this)">All</button>
+                <button class="filter-btn" onclick="setCategoryFilter('Shoes', this)">Shoes</button>
+                <button class="filter-btn" onclick="setCategoryFilter('Sandals', this)">Sandals</button>
+                <button class="filter-btn" onclick="setCategoryFilter('Heels', this)">Heels</button>
+            </div>
+
+            <div class="product-grid" id="all-products"></div>
+        </section>
+
+        <!-- CART TAB -->
+        <section id="cart" class="tab-content">
+            <div class="panel">
+                <h2><i class="fa-solid fa-bag-shopping" style="color: var(--primary);"></i> Shopping Cart</h2>
+                <hr style="margin: 1rem 0;">
+                <div id="cart-items-container">
+                    <p style="text-align: center; color: #777;">Your cart is empty.</p>
+                </div>
+                <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <h3>Total: <span id="cart-total-price" style="color: var(--secondary);">₱0.00</span></h3>
+                    <button class="add-cart-btn" style="padding: 0.8rem 1.5rem; font-size: 0.95rem;" onclick="proceedToCheckout()">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY TAB -->
+        <section id="history" class="tab-content">
+            <div class="panel">
+                <h2><i class="fa-solid fa-receipt" style="color: var(--secondary);"></i> Order History</h2>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-circle-info"></i> History automatically clears upon logout.
+                </p>
+                <hr style="margin-bottom: 1rem;">
+                <div id="order-history-container">
+                    <p style="text-align: center; color: #777;">No order history found for this session.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="about" class="tab-content">
+            <div class="panel" style="text-align: center;">
+                <h2 style="color: var(--primary);">About HONEYVA</h2>
+                <p style="margin: 1rem 0; color: #444; line-height: 1.6; font-size: 0.95rem;">
+                    <b>HONEYVA</b> offers high-quality shoes, sandals, and heels for men and women. We focus on vibrant designs, durability, and absolute comfort.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT TAB -->
+        <section id="contact" class="tab-content">
+            <div class="panel">
+                <h2 style="color: var(--secondary);"><i class="fa-solid fa-address-book"></i> Contact Us</h2>
+                <div style="margin-top: 1.2rem; display: flex; flex-direction: column; gap: 1rem; font-size: 1rem;">
+                    <p><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> <b>Email:</b> shienaeevetoquiro@gmail.com</p>
+                    <p><i class="fa-solid fa-phone" style="color: var(--accent);"></i> <b>Contact:</b> 09606661196</p>
+                    <p><i class="fa-solid fa-location-dot" style="color: var(--yellow);"></i> <b>Location:</b> Philippines</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+            <h3 id="modal-title" style="margin-bottom: 1rem; text-align: center;">Log In / Register</h3>
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label>Username / Name</label>
+                    <input type="text" id="auth-username" required placeholder="Enter name">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="add-cart-btn" style="width: 100%; padding: 0.8rem;">Log In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCheckoutModal()">&times;</span>
+            <h3 style="margin-bottom: 1rem; text-align: center;">Checkout</h3>
+            <form onsubmit="handleCheckoutSubmit(event)">
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <input type="text" id="checkout-address" required placeholder="Complete address">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="payment-method" required>
+                        <option value="GCash">GCash (09606661196)</option>
+                        <option value="COD">Cash on Delivery (COD)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem; font-weight: bold; text-align: right; color: var(--secondary);">
+                    Total: <span id="checkout-total-price">₱0.00</span>
+                </div>
+                <button type="submit" class="add-cart-btn" style="width: 100%; padding: 0.8rem;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 HONEYVA Shoes & Sandals. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: "Neon Rainbow Shoes", category: "Shoes", price: 1850, image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80", featured: true },
+            { id: 2, name: "Summer Beach Sandals", category: "Sandals", price: 950, image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=600&q=80", featured: true },
+            { id: 3, name: "Glamour Pink Heels", category: "Heels", price: 2100, image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80", featured: true },
+            { id: 4, name: "Cyan Athletic Shoes", category: "Shoes", price: 2200, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", featured: false },
+            { id: 5, name: "Colorful Platform Sandals", category: "Sandals", price: 1250, image: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=600&q=80", featured: false },
+            { id: 6, name: "Gold Elegant High Heels", category: "Heels", price: 2450, image: "https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=600&q=80", featured: false }
+        ];
+
+        let currentUser = null;
+        let cart = [];
+        let orderHistory = [];
+        let selectedCategory = 'ALL';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartBadge();
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('nav-tabs-menu');
+            menu.classList.toggle('show');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+
+            const activeBtns = Array.from(document.querySelectorAll('.tab-btn')).filter(btn => 
+                btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`'${tabId}'`)
+            );
+            activeBtns.forEach(b => b.classList.add('active'));
+
+            // Auto-close 3-lines menu after selection on mobile
+            document.getElementById('nav-tabs-menu').classList.remove('show');
+        }
+
+        function renderProducts() {
+            const featuredContainer = document.getElementById('featured-products');
+            const allContainer = document.getElementById('all-products');
+
+            featuredContainer.innerHTML = '';
+            allContainer.innerHTML = '';
+
+            products.forEach(p => {
+                const cardHtml = `
+                    <div class="card-3d">
+                        <span class="badge">${p.category}</span>
+                        <div class="card-img-wrapper">
+                            <img src="${p.image}" alt="${p.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p>High quality footwear.</p>
+                            <div class="price-row">
+                                <span class="price">₱${p.price.toLocaleString()}</span>
+                                <button class="add-cart-btn" onclick="addToCart(${p.id})">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                allContainer.innerHTML += cardHtml;
+                if (p.featured) featuredContainer.innerHTML += cardHtml;
+            });
+        }
+
+        function setCategoryFilter(category, btnElement) {
+            selectedCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+                const matchesCategory = selectedCategory === 'ALL' || p.category === selectedCategory;
+                return matchesSearch && matchesCategory;
+            });
+
+            const allContainer = document.getElementById('all-products');
+            allContainer.innerHTML = '';
+
+            if (filtered.length === 0) {
+                allContainer.innerHTML = '<p style="color: #fff; text-align: center; grid-column: 1/-1;">No matching products found.</p>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                allContainer.innerHTML += `
+                    <div class="card-3d">
+                        <span class="badge">${p.category}</span>
+                        <div class="card-img-wrapper">
+                            <img src="${p.image}" alt="${p.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p>High quality footwear.</p>
+                            <div class="price-row">
+                                <span class="price">₱${p.price.toLocaleString()}</span>
+                                <button class="add-cart-btn" onclick="addToCart(${p.id})">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCartItems();
+            alert(`${product.name} added to cart!`);
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #777;">Your cart is empty.</p>';
+                totalEl.innerText = '₱0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div style="flex:1; margin-left: 0.8rem;">
+                            <h4 style="font-size: 0.95rem;">${item.name}</h4>
+                            <p style="color:#666; font-size:0.85rem;">₱${item.price.toLocaleString()} x ${item.qty}</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.4rem; margin-right: 0.8rem;">
+                            <button class="add-cart-btn" style="padding: 0.2rem 0.5rem;" onclick="changeQty(${index}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="add-cart-btn" style="padding: 0.2rem 0.5rem;" onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                        <button style="background:none; border:none; color:red; cursor:pointer;" onclick="removeFromCart(${index})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.innerText = `₱${total.toLocaleString()}`;
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function toggleAuthModal() {
+            if (currentUser) {
+                currentUser = null;
+                orderHistory = [];
+                document.getElementById('user-display').style.display = 'none';
+                document.getElementById('auth-action-btn').innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Log In';
+                renderOrderHistory();
+                alert('Logged out. Order history cleared.');
+            } else {
+                document.getElementById('auth-modal').classList.add('active');
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('active');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const username = document.getElementById('auth-username').value;
+            currentUser = username;
+
+            document.getElementById('user-display').innerText = `Hi, ${username}!`;
+            document.getElementById('user-display').style.display = 'inline';
+            document.getElementById('auth-action-btn').innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> Log Out';
+            closeAuthModal();
+            alert(`Welcome back, ${username}!`);
+        }
+
+        function proceedToCheckout() {
+            if (!currentUser) {
+                alert('Palihog og Log In una ka makacheckout.');
+                document.getElementById('auth-modal').classList.add('active');
+                return;
+            }
+
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            document.getElementById('checkout-total-price').innerText = `₱${total.toLocaleString()}`;
+            document.getElementById('checkout-modal').classList.add('active');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+        }
+
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            const address = document.getElementById('checkout-address').value;
+            const payment = document.getElementById('payment-method').value;
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            const newOrder = {
+                id: 'HONEYVA-' + Math.floor(Math.random() * 89999 + 10000),
+                date: new Date().toLocaleDateString(),
+                items: [...cart],
+                total: total,
+                payment: payment,
+                address: address
+            };
+
+            orderHistory.unshift(newOrder);
+            cart = [];
+            updateCartBadge();
+            renderCartItems();
+            renderOrderHistory();
+            closeCheckoutModal();
+
+            alert(`Order Placed via ${payment}! Order ID: ${newOrder.id}`);
+            switchTab('history');
+        }
+
+        function renderOrderHistory() {
+            const container = document.getElementById('order-history-container');
+            
+            if (orderHistory.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #777;">No order history found for this session.</p>';
+                return;
+            }
+
+            let html = '';
+            orderHistory.forEach(order => {
+                html += `
+                    <div style="background: #fff; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid #e2e8f0;">
+                        <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:0.5rem; font-size: 0.9rem;">
+                            <span>ID: ${order.id}</span>
+                            <span style="color:var(--primary);">${order.date}</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:#555;"><b>Payment:</b> ${order.payment}</p>
+                        <p style="font-size:0.85rem; color:#555; margin-bottom: 0.8rem;"><b>Address:</b> ${order.address}</p>
+                        <div>
+                            ${order.items.map(item => `
+                                <div class="order-item">
+                                    <img src="${item.image}" alt="${item.name}">
+                                    <div style="flex:1; margin-left: 0.8rem;">
+                                        <h5 style="font-size:0.85rem;">${item.name}</h5>
+                                        <p style="color:#666; font-size:0.8rem;">${item.qty} x ₱${item.price.toLocaleString()}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="text-align:right; font-weight:bold; margin-top:0.8rem; color:var(--secondary); font-size:1rem;">
+                            Total: ₱${order.total.toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
